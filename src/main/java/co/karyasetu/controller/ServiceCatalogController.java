@@ -24,9 +24,14 @@ public class ServiceCatalogController {
             @RequestParam(required = false) String categoryId) {
         List<Service> services;
         if (categoryId != null && !categoryId.trim().isEmpty()) {
-            services = serviceRepository.findByCategoryIdAndActiveTrueOrderBySortOrderAsc(categoryId);
+            String trimmed = categoryId.trim();
+            try {
+                services = serviceRepository.findByCategoryIdAndActiveTrueOrderBySortOrderAsc(Long.valueOf(trimmed));
+            } catch (NumberFormatException ex) {
+                services = List.of();
+            }
             if (services.isEmpty()) {
-                services = serviceRepository.findByCategorySlugAndActiveTrueOrderBySortOrderAsc(categoryId);
+                services = serviceRepository.findByCategorySlugAndActiveTrueOrderBySortOrderAsc(trimmed);
             }
         } else {
             services = serviceRepository.findByActiveTrueOrderBySortOrderAsc();
@@ -44,7 +49,7 @@ public class ServiceCatalogController {
     @PostMapping("/admin/services")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Service>> createService(@RequestBody Service service) {
-        if (service.getCategory() == null && service.getCategory() != null) {
+        if (service.getCategory() != null && service.getCategory().getId() != null) {
             Category cat = categoryRepository.findById(service.getCategory().getId()).orElse(null);
             service.setCategory(cat);
         }

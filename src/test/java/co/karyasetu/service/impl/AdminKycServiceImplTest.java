@@ -8,7 +8,10 @@ import co.karyasetu.model.UserAccount;
 import co.karyasetu.model.enums.KycDocStatus;
 import co.karyasetu.model.enums.KycDocType;
 import co.karyasetu.model.enums.UserRole;
+import co.karyasetu.repository.AuditLogRepository;
 import co.karyasetu.repository.KycDocRepository;
+import co.karyasetu.repository.LabourProfileRepository;
+import co.karyasetu.repository.NotificationRepository;
 import co.karyasetu.service.MailService;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +32,15 @@ class AdminKycServiceImplTest {
 
     @Mock
     private KycDocRepository kycDocRepository;
+
+    @Mock
+    private LabourProfileRepository labourProfileRepository;
+
+    @Mock
+    private NotificationRepository notificationRepository;
+
+    @Mock
+    private AuditLogRepository auditLogRepository;
 
     @Mock
     private KycDocMapper kycDocMapper;
@@ -76,7 +88,7 @@ class AdminKycServiceImplTest {
         when(kycDocRepository.save(any(KycDoc.class))).thenReturn(mockDoc);
         when(kycDocMapper.toKycDocDetailResponse(mockDoc)).thenReturn(expectedResponse);
 
-        KycDocDetailResponse response = adminKycService.verifyKycDoc(10L, request);
+        KycDocDetailResponse response = adminKycService.verifyKycDoc(10L, request, "admin@karyasetu.co");
 
         assertNotNull(response);
         assertEquals("VERIFIED", response.getStatus());
