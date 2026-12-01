@@ -11,10 +11,12 @@ import co.karyasetu.model.KycDoc;
 import co.karyasetu.model.LabourProfile;
 import co.karyasetu.model.Notification;
 import co.karyasetu.model.enums.BookingStatus;
+import co.karyasetu.model.enums.CashbackStatus;
 import co.karyasetu.model.enums.KycDocStatus;
 import co.karyasetu.model.enums.UserRole;
 import co.karyasetu.repository.AuditLogRepository;
 import co.karyasetu.repository.BookingRepository;
+import co.karyasetu.repository.CashbackTransactionRepository;
 import co.karyasetu.repository.KycDocRepository;
 import co.karyasetu.repository.LabourProfileRepository;
 import co.karyasetu.repository.NotificationRepository;
@@ -41,6 +43,7 @@ public class AdminKycServiceImpl implements AdminKycService {
     private final PaymentRepository paymentRepository;
     private final NotificationRepository notificationRepository;
     private final AuditLogRepository auditLogRepository;
+    private final CashbackTransactionRepository cashbackTransactionRepository;
     private final KycDocMapper kycDocMapper;
     private final MailService mailService;
 
@@ -123,6 +126,7 @@ public class AdminKycServiceImpl implements AdminKycService {
         long activeBookings = bookingRepository.countByStatus(BookingStatus.ACCEPTED) + bookingRepository.countByStatus(BookingStatus.IN_PROGRESS);
         long totalGmv = paymentRepository.calculateTotalGmv();
         long totalRevenue = paymentRepository.calculateTotalRevenue();
+        long pendingCashbacks = cashbackTransactionRepository.countByStatus(CashbackStatus.PENDING);
 
         return AdminDashboardResponse.builder()
             .totalUsers(totalUsers)
@@ -135,6 +139,7 @@ public class AdminKycServiceImpl implements AdminKycService {
             .activeBookings(activeBookings)
             .totalGmv(totalGmv)
             .totalPlatformRevenue(totalRevenue)
+            .pendingCashbacks(pendingCashbacks)
             .build();
     }
 

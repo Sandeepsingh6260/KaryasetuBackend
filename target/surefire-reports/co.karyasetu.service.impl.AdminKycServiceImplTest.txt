@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: co.karyasetu.service.impl.AdminKycServiceImplTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.793 s -- in co.karyasetu.service.impl.AdminKycServiceImplTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.030 s -- in co.karyasetu.service.impl.AdminKycServiceImplTest
