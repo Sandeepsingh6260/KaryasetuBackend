@@ -22,4 +22,5 @@ public class AdminDashboardResponse {
     private long activeBookings;
     private long totalGmv;
     private long totalPlatformRevenue;
+    private long pendingCashbacks;
 }

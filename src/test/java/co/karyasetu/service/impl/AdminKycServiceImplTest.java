@@ -9,6 +9,7 @@ import co.karyasetu.model.enums.KycDocStatus;
 import co.karyasetu.model.enums.KycDocType;
 import co.karyasetu.model.enums.UserRole;
 import co.karyasetu.repository.AuditLogRepository;
+import co.karyasetu.repository.CashbackTransactionRepository;
 import co.karyasetu.repository.KycDocRepository;
 import co.karyasetu.repository.LabourProfileRepository;
 import co.karyasetu.repository.NotificationRepository;
@@ -41,6 +42,9 @@ class AdminKycServiceImplTest {
 
     @Mock
     private AuditLogRepository auditLogRepository;
+
+    @Mock
+    private CashbackTransactionRepository cashbackTransactionRepository;
 
     @Mock
     private KycDocMapper kycDocMapper;

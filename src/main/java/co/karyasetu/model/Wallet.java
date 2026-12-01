@@ -36,6 +36,10 @@ public class Wallet extends AuditData {
     @Builder.Default
     private int balance = 0;
 
+    @Column(name = "pending_balance", nullable = false)
+    @Builder.Default
+    private int pendingBalance = 0;
+
     @Column(name = "total_earned", nullable = false)
     @Builder.Default
     private int totalEarned = 0;
